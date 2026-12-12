@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Perpustakaan Digital</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #1a56db;
+            color: white;
+            padding: 24px 16px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 1.75rem;
+        }
+        header p {
+            margin: 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 900px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .badge {
+            display: inline-block;
+            background: #e1effe;
+            color: #1e429f;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        .search-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        .search-box button {
+            background-color: #1a56db;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .search-box button:hover {
+            background-color: #1e40af;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+        }
+        .btn-baca {
+            display: inline-block;
+            background-color: #059669;
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+        }
+        .btn-baca:hover {
+            background-color: #047857;
+        }
+        iframe {
+            width: 100%;
+            height: 280px;
+            border: 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Sistem Informasi Perpustakaan Digital</h1>
+    <p>Katalog Koleksi E-Book & Informasi Lokasi Perpustakaan</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <span class="badge">Status Data: {{ status_sumber }}</span>
+        <h2>Katalog Koleksi Buku</h2>
+
+        <form class="search-box" method="get" action="/">
+            <input type="text" name="q" placeholder="Cari judul buku atau modul..." value="{{ keyword }}">
+            <button type="submit">Cari</button>
+        </form>
+
+        {% if books %}
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Judul Buku / Dokumen</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ book.name }}</td>
+                    <td>
+                        <a class="btn-baca" href="{{ book.webViewLink }}" target="_blank">Buka Dokumen</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Tidak ada buku yang cocok dengan kata kunci "<strong>{{ keyword }}</strong>".</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Lokasi Perpustakaan</h2>
+        <p>Kunjungi ruang baca fisik kami pada jam operasional Senin–Jumat pukul 08.00–16.00 WIB.</p>
+        <iframe
+            src="https://www.google.com/maps?q=Perpustakaan+Nasional+Republik+Indonesia&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const inputCari = document.querySelector('input[name="q"]');
+        if (inputCari && !inputCari.value) {
+            inputCari.focus();
+        }
+    });
+</script>
+
+</body>
+</html>
